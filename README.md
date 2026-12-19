@@ -15,6 +15,6 @@ Next.js, TypeScript, Supabase Auth, Postgres, RLS, Storage; hosting Vercel. Dùn
 3. npm run dev (hoặc npm run build và npm start).
 4. Migration trong supabase/migrations thiết lập schema mới; không chạy lại trên project đã được migration. Cấp quyền nhân sự từ SQL Editor khi đã xác minh email (private.staff_emails).
 5. Vercel: dự án Next.js, biến môi trường NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY cho production.
-6. Supabase Auth: đặt Site URL và Redirect URLs ứng với tên miền chính thức /account. Cấu hình Custom SMTP hoặc phương thức OAuth phù hợp trước khi mở cho sinh viên; SMTP mặc định bị giới hạn cho email thành viên tổ chức. Giữ xác thực email bật.
+6. Supabase Auth: Site URL = https://reconnect-ecru.vercel.app; thêm Redirect URL https://reconnect-ecru.vercel.app/account. Bật Google provider bằng OAuth Client ID và Client Secret từ Google Cloud (Web application). Google Authorized redirect URI: https://lzepbunjtjuliouovrdg.supabase.co/auth/v1/callback. Đưa consent screen ra Production (External, chỉ dùng openid/email/profile), không commit Client Secret. Trước khi công bố phải kiểm tra đăng nhập Google bằng tài khoản quản trị và một tài khoản sinh viên thực. Không cần SMTP cho đăng nhập OAuth.
 7. Nhân sự đăng nhập, bổ sung kho thật, kiểm tra QC, kiểm thử bàn giao thực tế và hướng dẫn đội vận hành trước khi công bố.
 8. Follow-up hiển thị trong tài khoản theo hạn 7/30 ngày; chưa có email nhắc tự động.
