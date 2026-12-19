@@ -32,3 +32,58 @@
 .inventory-empty{padding:16px 18px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:13px}
 .sample-shelf{margin-top:30px;padding-top:12px;border-top:1px solid var(--line)}
 .sample-shelf .list-heading{margin-top:12px}
+
+/* QR identity and printable inventory labels. */
+.qr-filter-row{grid-template-columns:2fr 1fr}
+.qr-print-area{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.qr-label-wrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.qr-label{display:flex;align-items:center;gap:9px;min-height:145px;border:1px solid var(--line);background:white;padding:12px;color:#153529;break-inside:avoid}
+.qr-label-demo{border:2px dashed #bf9f4b}
+.qr-mark{width:42%;aspect-ratio:1;flex-shrink:0;display:grid;place-items:center;background:white}
+.qr-mark img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.qr-label-text{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.qr-wordmark{font-family:var(--display);font-size:20px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.qr-wordmark span{color:var(--green)}
+.qr-label-text strong{font-size:15px;line-height:1.2}
+.qr-label-name{font-size:12px;line-height:1.25}
+.qr-label-text small{font-size:9px;line-height:1.2;font-weight:700;color:#525f55}
+.qr-label-hint{font-size:9px;color:#525f55}
+.qr-label-actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap;padding:2px 4px}
+.qr-label-actions a{display:inline-flex;align-items:center;gap:5px;font-size:12px}
+.qr-asset-profile{display:grid;grid-template-columns:minmax(220px,2fr) minmax(0,3fr);gap:24px}
+.qr-asset-profile .asset-image{aspect-ratio:4/3;align-self:start}
+.qr-profile-content .list-heading{margin-top:0}
+.qr-profile-dl{display:grid;grid-template-columns:140px 1fr;gap:10px 15px;font-size:13px;margin:15px 0 22px}
+.qr-profile-dl dt{color:var(--muted);font-weight:500}
+.qr-profile-dl dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.reminder-banner{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid #e5c88a;background:#fff3d6;color:#725018;line-height:1.55;font-size:12px;width:100%}
+.reminder-banner.overdue{border-color:#e2b8ae;background:#fae8e4;color:#942f22}
+.reminder-banner svg{flex-shrink:0}
+.reminder-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.reminder-summary button{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:5px;padding:16px;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--text)}
+.reminder-summary button strong{font-family:var(--display);font-size:32px;line-height:1;color:var(--forest)}
+.reminder-summary button span{font-size:12px;font-weight:600}
+.reminder-summary button.urgent strong{color:#a33c2d}
+.notice-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:7px;color:var(--forest);position:relative}
+.notice-link small{background:#b8e632;color:#153529;font-size:10px;padding:1px 4px;font-weight:700}
+.notice-row-unread{font-size:11px;font-weight:700;color:var(--green)}
+.asset-detail-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--green);font-weight:600;text-decoration:underline}
+@media(max-width:900px){.qr-print-area{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.qr-print-area,.qr-asset-profile,.qr-filter-row{grid-template-columns:1fr}.qr-profile-dl{grid-template-columns:107px 1fr}.reminder-summary{grid-template-columns:1fr}.qr-label{min-height:130px}.qr-mark{max-width:130px}}
+@page{size:A4;margin:10mm}
+@media print{
+ body:has(.qr-print-area){background:#fff!important;color:#111}
+ body:has(.qr-print-area) .header,body:has(.qr-print-area) footer,body:has(.qr-print-area) .qr-screen,body:has(.qr-print-area) .toast{display:none!important}
+ body:has(.qr-print-area) main{background:white!important}
+ .qr-label-page{padding:0!important;width:100%!important;margin:0!important}
+ .qr-print-area{display:grid!important;grid-template-columns:repeat(3,59mm)!important;gap:3mm!important;margin:0!important;align-items:start}
+ .qr-label-wrap{display:block!important;break-inside:avoid}
+ .qr-label{width:59mm!important;min-height:35mm!important;height:auto!important;padding:2mm!important;gap:1.5mm;border:0.2mm solid #666!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .qr-label-demo{border:0.45mm dashed #444!important}
+ .qr-mark{width:25mm!important;max-width:none!important;min-width:25mm}
+ .qr-label-text{gap:1mm}
+ .qr-wordmark{font-size:10pt}
+ .qr-label-text strong{font-size:8pt}
+ .qr-label-name{font-size:6.7pt}
+ .qr-label-text small,.qr-label-hint{font-size:5.5pt}
+}

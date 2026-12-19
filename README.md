@@ -23,3 +23,10 @@ Next.js, TypeScript, Supabase Auth, Postgres, RLS, Storage; hosting Vercel. Dùn
 Trang `/sample` cung cấp 12 mô tả phụ kiện và ảnh minh họa (6 Shared Access, 6 Direct Match), với bộ lọc theo tuyến, nhóm phụ kiện, trạng thái mẫu và tìm kiếm. Nguồn dữ liệu nằm ở `app/sample-catalog.tsx`, ảnh ở `public/samples/`. Kho mẫu chỉ đọc, không chèn bản ghi vào bảng assets hoặc giao dịch Supabase; không tính KPI, không cung cấp nút mượn hoặc ghép. Ảnh do AI tạo để minh họa, không dùng thay cho ảnh món thật.
 
 Danh mục Shared Access (`/shared`) và Direct Match (`/direct`) cũng hiển thị trực tiếp 6 món minh họa tương ứng dưới kho thật; mục minh họa luôn tách rõ ràng khỏi hàng có thể giao dịch.
+
+## Tem QR và nhắc hạn
+- Mỗi phụ kiện thực tế có URL cố định `/asset/RC-xxxxx`. Quét bằng camera điện thoại, xem hồ sơ theo quyền đọc hiện có. Người dùng có thể gửi yêu cầu tương thích nếu món đã qua QC và còn sẵn sàng.
+- Quản trị → Kho & QC → In tem QR (hoặc Tem QR riêng từng món). Trang `/labels` có bộ lọc mã / tuyến, tải PNG 640 px và in / lưu PDF A4 (tem 59 × 35 mm trở lên tùy tên). Tem mẫu chỉ thử quét và không là hàng thật. Không để thông tin cá nhân hay mã xác thực trong QR.
+- Migration `20261219070207_automatic_reminders.sql` bật Supabase Cron `reconnect-automatic-reminders` mỗi 5 phút. Chạy một lần mỗi pha: nhắc trả trước 24 giờ (khi đã nhận), nhắc quá hạn; nhắc mốc phản hồi 7/30 ngày khi đến hạn và nhắc lại sau 3 ngày nếu chưa phản hồi. Dùng khóa chống gửi trùng; món đã trả và phản hồi đã hoàn thành không tạo nhắc mới.
+- Thông báo hiện trong ứng dụng, có đồng hồ và làm mới thông báo khi tab đang hiển thị; chưa gửi email, SMS hoặc push ngoài trình duyệt. Người dùng nhận được thông báo khi đăng nhập / mở website; cron chạy độc lập với trình duyệt. Quản trị có bộ lọc sắp đến hạn và quá hạn. Không thay đổi KPI từ hoạt động nhắc hạn.
+- Biến môi trường không chứa khóa riêng hoặc dịch vụ email mới; địa chỉ in trên tem là URL production `https://reconnect-ecru.vercel.app`, cần giữ alias này nếu chuyển tên miền.
