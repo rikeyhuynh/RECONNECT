@@ -12,3 +12,20 @@
 @media(max-width:450px){.wrap{width:calc(100% - 28px)}.brand{font-size:28px}.account-link span{display:none}.hero{min-height:450px;background-position:57%}.hero-label{font-size:10px;margin-bottom:18px}.hero-word{padding:6px 10px 11px}.hero-line{padding:7px 9px}.hero-actions .btn{font-size:12px;padding:12px}.hero p{max-width:95%}.filter-row,.asset-grid{grid-template-columns:1fr}.three{grid-template-columns:1fr}.process article{padding:15px}.process h3{font-size:16px}.process p{font-size:12px}.route-card h3{font-size:35px}.community>div{padding:25px}.info-panel{flex-direction:column;align-items:flex-start}.metrics article{padding:16px}.footer-grid{gap:15px}.modal{padding:18px}.modal h2{font-size:23px}}
 
 .google-mark{display:inline-grid;place-items:center;background:white;border-radius:50%;width:22px;height:22px;color:#4285f4;font-family:Arial,sans-serif;font-weight:700;font-size:17px}.google-login{width:100%;min-height:51px;justify-content:center}.auth-panel .auth-consent{line-height:1.6;margin:5px 0 10px}.auth-panel .auth-consent a{text-decoration:underline;color:var(--green)}
+
+/* The reference inventory is deliberately visually distinct from real stock. */
+.sample-notice{display:flex;align-items:flex-start;gap:13px;padding:18px 20px;margin-bottom:20px;border:1px solid #cbb36c;background:#fff5d9;color:#5f4a1c}
+.sample-notice>svg{flex-shrink:0;margin-top:2px}
+.sample-notice strong{font-size:14px}
+.sample-notice p{font-size:13px;line-height:1.6;margin:6px 0 0}
+.sample-route-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.sample-route-tabs button{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);background:var(--paper);color:var(--text);font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.sample-route-tabs button.active{background:#093f2c;color:#fff;border-color:#093f2c}
+.sample-route-tabs button span{padding:2px 6px;background:#d9edca;color:#164526;font-size:11px}
+.sample-filter-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:13px;align-items:end}
+.sample-card .sample-image{aspect-ratio:4/3;background:#eeede8;overflow:hidden}
+.sample-card .sample-image img{object-fit:contain;display:block}
+.sample-image-label{position:absolute;top:10px;left:10px;background:#fff5d9;color:#624707;border:1px solid #d7c18c;padding:5px 8px;font-size:9px;letter-spacing:.04em;font-weight:700}
+.sample-nontransaction{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:#6d735f;font-size:11px;font-weight:600}
+.sample-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(max-width:680px){.sample-filter-row{grid-template-columns:1fr}.sample-route-tabs button{padding:9px 11px}.sample-image-label{font-size:8px;top:7px;left:7px}.sample-actions .btn{max-width:100%}}

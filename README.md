@@ -18,3 +18,6 @@ Next.js, TypeScript, Supabase Auth, Postgres, RLS, Storage; hosting Vercel. Dùn
 6. Supabase Auth: Site URL = https://reconnect-ecru.vercel.app; thêm Redirect URL https://reconnect-ecru.vercel.app/account. Bật Google provider bằng OAuth Client ID và Client Secret từ Google Cloud (Web application). Google Authorized redirect URI: https://lzepbunjtjuliouovrdg.supabase.co/auth/v1/callback. Đưa consent screen ra Production (External, chỉ dùng openid/email/profile), không commit Client Secret. Trước khi công bố phải kiểm tra đăng nhập Google bằng tài khoản quản trị và một tài khoản sinh viên thực. Không cần SMTP cho đăng nhập OAuth.
 7. Nhân sự đăng nhập, bổ sung kho thật, kiểm tra QC, kiểm thử bàn giao thực tế và hướng dẫn đội vận hành trước khi công bố.
 8. Follow-up hiển thị trong tài khoản theo hạn 7/30 ngày; chưa có email nhắc tự động.
+
+## Danh mục minh họa
+Trang `/sample` cung cấp 12 mô tả phụ kiện và ảnh minh họa (6 Shared Access, 6 Direct Match), với bộ lọc theo tuyến, nhóm phụ kiện, trạng thái mẫu và tìm kiếm. Nguồn dữ liệu nằm ở `app/sample-catalog.tsx`, ảnh ở `public/samples/`. Kho mẫu chỉ đọc, không chèn bản ghi vào bảng assets hoặc giao dịch Supabase; không tính KPI, không cung cấp nút mượn hoặc ghép. Ảnh do AI tạo để minh họa, không dùng thay cho ảnh món thật.
