@@ -1,1 +1,20 @@
-RE:CONNECT — SOLIVANE\n\nNguồn website chia sẻ và chuyển giao phụ kiện điện tử.
+# RE:CONNECT
+Nền tảng chia sẻ và chuyển giao phụ kiện điện tử của SOLIVANE, dành cho cộng đồng sinh viên VKU.
+
+## Vận hành
+- Shared Access: danh mục đã QC → yêu cầu → duyệt và giữ món → xác nhận nhận → hoàn trả thực tế → chờ QC → kiểm tra và lưu thông lại.
+- Direct Match: nhu cầu → ghép phụ kiện tương thích do quản trị kiểm tra → người nhận xác nhận → quản trị xác nhận bàn giao và quyền chuyển giao → follow-up vào ngày 7, 30.
+- Quản trị: /admin. Quyền quản trị chỉ được cấp sau xác thực email và có trong danh sách nhân sự riêng ở DB. Không gắn email quản trị trong client.
+- Không có dữ liệu giả. Thống kê dựa trên các giao dịch thực tế; không quy đổi CO2.
+- Điểm giao nhận được cung cấp riêng trong giao dịch được duyệt.
+
+## Kỹ thuật
+Next.js, TypeScript, Supabase Auth, Postgres, RLS, Storage; hosting Vercel. Dùng publishable key ở client, tuyệt đối không đưa service_role / secret key vào GitHub hoặc trình duyệt.
+1. npm ci
+2. Sao chép .env.example thành .env.local, điền project URL và publishable key.
+3. npm run dev (hoặc npm run build và npm start).
+4. Migration trong supabase/migrations thiết lập schema mới; không chạy lại trên project đã được migration. Cấp quyền nhân sự từ SQL Editor khi đã xác minh email (private.staff_emails).
+5. Vercel: dự án Next.js, biến môi trường NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY cho production.
+6. Supabase Auth: đặt Site URL và Redirect URLs ứng với tên miền chính thức /account. Cấu hình Custom SMTP hoặc phương thức OAuth phù hợp trước khi mở cho sinh viên; SMTP mặc định bị giới hạn cho email thành viên tổ chức. Giữ xác thực email bật.
+7. Nhân sự đăng nhập, bổ sung kho thật, kiểm tra QC, kiểm thử bàn giao thực tế và hướng dẫn đội vận hành trước khi công bố.
+8. Follow-up hiển thị trong tài khoản theo hạn 7/30 ngày; chưa có email nhắc tự động.
