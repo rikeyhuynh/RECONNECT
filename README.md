@@ -21,3 +21,5 @@ Next.js, TypeScript, Supabase Auth, Postgres, RLS, Storage; hosting Vercel. Dùn
 
 ## Danh mục minh họa
 Trang `/sample` cung cấp 12 mô tả phụ kiện và ảnh minh họa (6 Shared Access, 6 Direct Match), với bộ lọc theo tuyến, nhóm phụ kiện, trạng thái mẫu và tìm kiếm. Nguồn dữ liệu nằm ở `app/sample-catalog.tsx`, ảnh ở `public/samples/`. Kho mẫu chỉ đọc, không chèn bản ghi vào bảng assets hoặc giao dịch Supabase; không tính KPI, không cung cấp nút mượn hoặc ghép. Ảnh do AI tạo để minh họa, không dùng thay cho ảnh món thật.
+
+Danh mục Shared Access (`/shared`) và Direct Match (`/direct`) cũng hiển thị trực tiếp 6 món minh họa tương ứng dưới kho thật; mục minh họa luôn tách rõ ràng khỏi hàng có thể giao dịch.

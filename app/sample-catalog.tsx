@@ -26,6 +26,22 @@ export const sampleAssets:SampleAsset[]=[
 ];
 const statusText:Record<SampleState,string>={ready:'Sẵn sàng (mẫu)',borrowed:'Đang mượn (mẫu)',pending_qc:'Chờ QC (mẫu)'};
 const routeText:Record<SampleRoute,string>={shared:'Shared Access',direct:'Direct Match'};
+function SampleGrid({rows}:{rows:SampleAsset[]}){
+ return rows.length?<div className="asset-grid">{rows.map(a=><article key={a.code} className="asset-card sample-card">
+   <div className="asset-image sample-image"><img src={'/samples/'+a.image} alt={'Ảnh minh họa '+a.name} loading="lazy"/><span className="sample-image-label">ẢNH MINH HỌA</span><span className={'badge '+a.state}><span/>{statusText[a.state]}</span></div>
+   <div className="asset-body"><span className="muted tiny">{a.code} · {routeText[a.route]}</span><h3>{a.name}</h3><p>{a.specs}</p><p className="muted">{a.condition}</p><div className="sample-nontransaction">Không nhận yêu cầu từ dữ liệu mẫu</div></div>
+  </article>)}</div>:<div className="empty"><Inbox size={34}/><h3>Không có món mẫu phù hợp</h3><p>Thử thay đổi bộ lọc để xem các phụ kiện khác.</p></div>;
+}
+
+export function SampleRouteShelf({route,query='',category=''}:{route:SampleRoute;query?:string;category?:string}){
+ const normalized=query.trim().toLocaleLowerCase('vi');
+ const rows=sampleAssets.filter(a=>a.route===route&&(!category||a.category===category)&&(!normalized||[a.name,a.specs,a.code,a.category].join(' ').toLocaleLowerCase('vi').includes(normalized)));
+ return <section className="sample-shelf" aria-label={'Kho minh họa '+routeText[route]}>
+  <div className="list-heading"><h2>Danh mục minh họa</h2><span>{rows.length} món mẫu</span></div>
+  <div className="sample-notice"><ImageIcon size={23}/><div><strong>Phụ kiện minh họa — không phải hàng có sẵn.</strong><p>Ảnh và trạng thái dùng để trải nghiệm danh mục. Không thể gửi yêu cầu mượn hoặc ghép chuyển giao từ các món mẫu.</p></div></div>
+  <SampleGrid rows={rows}/>
+ </section>
+}
 export default function SampleCatalog(){
  const [route,setRoute]=useState<''|SampleRoute>(''),[category,setCategory]=useState(''),[query,setQuery]=useState(''),[status,setStatus]=useState<''|SampleState>('');
  const result=useMemo(()=>sampleAssets.filter(a=>(!route||a.route===route)&&(!category||a.category===category)&&(!status||a.state===status)&&(!query.trim()||[a.name,a.specs,a.code,a.category].join(' ').toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi')))),[route,category,query,status]);
@@ -42,10 +58,7 @@ export default function SampleCatalog(){
     <label className="field"><span>Trạng thái minh họa</span><select value={status} onChange={e=>setStatus(e.target.value as SampleState|'')}><option value="">Tất cả</option>{Object.entries(statusText).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></label>
   </div><div className="filter-bottom"><span className="muted tiny">Chỉ xem · không tạo giao dịch</span><button type="button" className="text-btn" onClick={()=>{setQuery('');setCategory('');setStatus('');setRoute('')}}>Xóa bộ lọc</button></div></div>
   <div className="list-heading"><h2>Phụ kiện minh họa</h2><span>{result.length} kết quả</span></div>
-  {result.length?<div className="asset-grid">{result.map(a=><article key={a.code} className="asset-card sample-card">
-   <div className="asset-image sample-image"><img src={'/samples/'+a.image} alt={'Ảnh minh họa '+a.name} loading="lazy"/><span className="sample-image-label">ẢNH MINH HỌA</span><span className={'badge '+a.state}><span/>{statusText[a.state]}</span></div>
-   <div className="asset-body"><span className="muted tiny">{a.code} · {routeText[a.route]}</span><h3>{a.name}</h3><p>{a.specs}</p><p className="muted">{a.condition}</p><div className="sample-nontransaction">Không nhận yêu cầu từ dữ liệu mẫu</div></div>
-  </article>)}</div>:<div className="empty"><Inbox size={34}/><h3>Không có món mẫu phù hợp</h3><p>Thử thay đổi bộ lọc để xem các phụ kiện khác.</p></div>}
+  <SampleGrid rows={result}/>
   <div className="section-end sample-actions"><Link className="btn" href="/shared">Kho mượn thực tế <ArrowUpRight size={17}/></Link><Link className="btn outline" href="/direct">Nhu cầu chuyển giao thực tế <ArrowUpRight size={17}/></Link></div>
  </section>
  </>;
